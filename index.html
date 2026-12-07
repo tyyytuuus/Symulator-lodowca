@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symulator Lodowca – Powstawanie, Bilans Masy i Morfologia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pełnoekranowe płótno symulacji -->
+  <canvas id="glacier-canvas"></canvas>
+
+  <!-- Subtelna winieta -->
+  <div id="vignette"></div>
+
+  <!-- Warstwa znaczników morfologicznych na lodowcu -->
+  <div id="labels-layer" class="labels-layer"></div>
+
+  <!-- Kompaktowy górny pasek nagłówka i telemetrii -->
+  <header class="top-hud">
+    <div class="brand-strip">
+      <span class="brand-title">SYMULATOR LODOWCA</span>
+      <span class="state-tag" id="state-tag">AWANS</span>
+    </div>
+
+    <div class="telemetry-strip">
+      <div class="stat-tile">
+        <dt>GĘSTOŚĆ</dt>
+        <dd id="stat-density">120 <span>kg/m³</span></dd>
+      </div>
+      <div class="stat-tile">
+        <dt>MIĄŻSZOŚĆ</dt>
+        <dd id="stat-thickness">8 <span>m</span></dd>
+      </div>
+      <div class="stat-tile">
+        <dt>LINIA ELA</dt>
+        <dd id="stat-ela">2890 <span>m n.p.m.</span></dd>
+      </div>
+      <div class="stat-tile">
+        <dt>BILANS MASY</dt>
+        <dd id="stat-balance" class="good">+0.60 <span>m/rok</span></dd>
+      </div>
+    </div>
+
+    <div class="view-toggles">
+      <button id="btn-labels" class="sq-btn" aria-pressed="true">PODPISY</button>
+      <button id="btn-vectors" class="sq-btn" aria-pressed="true">PRZEPŁYW</button>
+      <button id="btn-toggle-panel" class="sq-btn" aria-pressed="true">PANEL</button>
+    </div>
+  </header>
+
+  <!-- Niski, kompaktowy dolny panel dokowany na tle podłoża skalnego (nie zasłania lodowca) -->
+  <section id="bottom-dock" class="bottom-dock">
+    <!-- Kolumna 1: Oś etapów i elementy morfologiczne -->
+    <div class="dock-col dock-controls">
+      <div class="dock-row-head">
+        <span class="section-label">ETAPY POWSTAWANIA</span>
+        <div class="mini-actions">
+          <button id="btn-play" class="btn-primary-sm">PAUZA</button>
+          <button id="btn-reset" class="btn-alt-sm">OD NOWA</button>
+        </div>
+      </div>
+      <div class="stage-pills" id="stage-list">
+        <button class="stage-pill active" data-stage="0"><span>01</span> Śnieg</button>
+        <button class="stage-pill" data-stage="1"><span>02</span> Firn</button>
+        <button class="stage-pill" data-stage="2"><span>03</span> Lód</button>
+        <button class="stage-pill" data-stage="3"><span>04</span> Ruch</button>
+        <button class="stage-pill" data-stage="4"><span>05</span> Jęzor</button>
+      </div>
+
+      <div class="section-label mt-sm">ELEMENTY MORFOLOGICZNE (KLIKNIJ)</div>
+      <div class="elem-pills" id="elements-buttons"></div>
+    </div>
+
+    <!-- Kolumna 2: Suwaki Akumulacji i Ablacji -->
+    <div class="dock-col dock-climate">
+      <div class="section-label">KLIMAT I BILANS MASY</div>
+      <div class="field-row">
+        <label for="slider-snow">Akumulacja (śnieg)</label>
+        <input type="range" id="slider-snow" min="0" max="100" value="72" />
+        <span id="val-snow">72%</span>
+      </div>
+      <div class="field-row">
+        <label for="slider-temp">Ablacja (topnienie)</label>
+        <input type="range" id="slider-temp" min="0" max="100" value="38" />
+        <span id="val-temp">38%</span>
+      </div>
+      <div class="preset-grid">
+        <button class="btn-alt-sm" onclick="applyClimatePreset(82, 30)">Akum. &gt; Abl.</button>
+        <button class="btn-alt-sm" onclick="applyClimatePreset(50, 50)">Równowaga</button>
+        <button class="btn-alt-sm" onclick="applyClimatePreset(22, 82)">Abl. &gt; Akum.</button>
+      </div>
+    </div>
+
+    <!-- Kolumna 3: Zwięzły opis merytoryczny -->
+    <div class="dock-col dock-info">
+      <div class="desc-head">
+        <span class="desc-kicker" id="info-tag">ETAP 01 / POWSTAWANIE</span>
+        <span class="desc-sources">Źródła: Glacjopedia (J. Małecki), Glacjologia (J. Jania)</span>
+      </div>
+      <h2 id="info-title">Gromadzenie świeżego śniegu w cyrku</h2>
+      <p id="info-desc">
+        Powyżej granicy wieloletniego śniegu w górskim zagłębieniu (cyrku) gromadzi się śnieg z opadów atmosferycznych, przewiewania przez wiatr oraz lawin.
+      </p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
